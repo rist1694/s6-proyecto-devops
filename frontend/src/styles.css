@@ -1,0 +1,23 @@
+:root { --verde:#2e7d32; --gris:#f4f6f5; --texto:#1f2a24; --borde:#d5dbd7; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background: var(--gris); color: var(--texto); }
+header { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;
+         background: var(--verde); color:#fff; padding:1.2rem 2rem; }
+header h1 { margin:0 0 .25rem; font-size:1.5rem; }
+header p { margin:0; opacity:.9; }
+main { max-width:1000px; margin:1.5rem auto; padding:0 1rem; }
+.panel { background:#fff; border:1px solid var(--borde); border-radius:8px; padding:1rem 1.2rem; margin-bottom:1rem; overflow-x:auto; }
+label { font-weight:600; margin-right:.5rem; }
+select { padding:.4rem .6rem; border:1px solid var(--borde); border-radius:6px; }
+.contador { margin-left:1rem; color:#5b6b62; }
+table { width:100%; border-collapse:collapse; }
+th, td { text-align:left; padding:.55rem .6rem; border-bottom:1px solid var(--borde); font-size:.95rem; }
+th { background:#e8f0ea; }
+.badge { padding:.15rem .55rem; border-radius:999px; font-size:.8rem; font-weight:600; }
+.vigente { background:#d7f0dc; color:#1b5e20; }
+.revision { background:#fff1c9; color:#7a5b00; }
+.obsoleto { background:#f9d6d5; color:#8e1b16; }
+.estado { padding:.45rem .9rem; border-radius:999px; font-weight:600; background:#fff; }
+.estado-ok { color:#1b5e20; } .estado-error { color:#b3261e; } .estado-espera { color:#555; }
+.info { font-size:.9rem; }
+footer { text-align:center; color:#5b6b62; font-size:.85rem; padding:1rem; }

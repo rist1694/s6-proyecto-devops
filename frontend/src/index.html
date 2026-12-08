@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de documentos | Unidad Administrativa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Catálogo de documentos de consulta</h1>
+      <p>Una sola fuente de consulta, con una versión vigente por documento.</p>
+    </div>
+    <div id="estado" class="estado estado-espera">Verificando API…</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label for="filtro">Categoría</label>
+      <select id="filtro"><option value="">Todas</option></select>
+      <span id="contador" class="contador"></span>
+    </section>
+
+    <section class="panel">
+      <table>
+        <thead>
+          <tr><th>N°</th><th>Documento</th><th>Categoría</th><th>Versión</th><th>Formato</th><th>Actualizado</th><th>Estado</th></tr>
+        </thead>
+        <tbody id="tabla"><tr><td colspan="7">Cargando catálogo…</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="panel info">
+      <strong>Comunicación entre servicios:</strong>
+      <span id="trazabilidad">—</span>
+    </section>
+  </main>
+
+  <footer>Datos simulados · Navegador → frontend (Nginx) → api (Flask) · Proyecto DevOps IACC 2026</footer>
+  <script src="app.js"></script>
+</body>
+</html>
