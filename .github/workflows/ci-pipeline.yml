@@ -19,6 +19,9 @@ jobs:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
 
+      # El .env real no está en el repositorio (.gitignore): se crea desde el ejemplo
+      - name: Preparar variables de entorno (.env desde .env.example)
+        run: cp .env.example .env
 
       - name: Construir imágenes con Docker Compose
         run: docker compose build
@@ -47,6 +50,8 @@ jobs:
       - name: Pruebas unitarias de la API (pytest)
         run: python -m pytest api/tests -v
 
+      - name: Preparar variables de entorno
+        run: cp .env.example .env
 
       - name: Levantar servicios y esperar healthchecks
         run: docker compose up -d --build --wait --wait-timeout 120
@@ -89,6 +94,8 @@ jobs:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
 
+      - name: Preparar variables de entorno (.env desde .env.example)
+        run: cp .env.example .env
 
       - name: Validar sintaxis de compose.yaml
         run: docker compose config --quiet
