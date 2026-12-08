@@ -1,0 +1,20 @@
+{
+  "catalogo": "Catálogo de documentos de consulta - Unidad Administrativa",
+  "categorias": [
+    {"id": "normativa", "nombre": "Normativa interna"},
+    {"id": "rrhh", "nombre": "Recursos Humanos"},
+    {"id": "finanzas", "nombre": "Finanzas y Presupuesto"},
+    {"id": "ti", "nombre": "Tecnologías de la Información"}
+  ],
+  "documentos": [
+    {"id": 1, "titulo": "Reglamento interno de funcionamiento", "categoria": "normativa", "version": "3.2", "formato": "PDF", "actualizado": "2026-03-12", "estado": "vigente"},
+    {"id": 2, "titulo": "Protocolo de uso de carpetas compartidas", "categoria": "ti", "version": "1.4", "formato": "DOCX", "actualizado": "2026-05-02", "estado": "vigente"},
+    {"id": 3, "titulo": "Manual de inducción para nuevos funcionarios", "categoria": "rrhh", "version": "2.0", "formato": "PDF", "actualizado": "2026-01-20", "estado": "vigente"},
+    {"id": 4, "titulo": "Formulario de solicitud de permisos", "categoria": "rrhh", "version": "1.1", "formato": "XLSX", "actualizado": "2025-11-08", "estado": "vigente"},
+    {"id": 5, "titulo": "Planilla de presupuesto anual 2026", "categoria": "finanzas", "version": "4.0", "formato": "XLSX", "actualizado": "2026-02-15", "estado": "vigente"},
+    {"id": 6, "titulo": "Procedimiento de rendición de gastos", "categoria": "finanzas", "version": "2.3", "formato": "PDF", "actualizado": "2026-04-27", "estado": "vigente"},
+    {"id": 7, "titulo": "Política de respaldo y versionado de archivos", "categoria": "ti", "version": "1.0", "formato": "PDF", "actualizado": "2026-06-10", "estado": "vigente"},
+    {"id": 8, "titulo": "Circular de uso de correo institucional", "categoria": "normativa", "version": "1.2", "formato": "PDF", "actualizado": "2025-09-30", "estado": "en revisión"},
+    {"id": 9, "titulo": "Manual de procedimientos administrativos (versión anterior)", "categoria": "normativa", "version": "2.9", "formato": "DOCX", "actualizado": "2024-12-05", "estado": "obsoleto"}
+  ]
+}
