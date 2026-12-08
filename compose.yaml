@@ -1,0 +1,65 @@
+# =====================================================================
+# compose.yaml - Catálogo de documentos (frontend Nginx + API Flask)
+# Ejecución local: docker compose up -d --build
+# =====================================================================
+name: catalogo-documentos
+
+services:
+
+  # ---------------- API (Python Flask + gunicorn) ----------------
+  api:
+    build:
+      context: ./api            # carpeta con el Dockerfile de la API
+    image: catalogo-api:1.0
+    container_name: catalogo-api
+    env_file:
+      - .env                    # variables locales (se crea desde .env.example)
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+    expose:
+      - "5000"                  # puerto SOLO interno: no se publica en el anfitrión
+    networks:
+      - app-net
+    restart: unless-stopped     # se reinicia salvo detención manual
+    healthcheck:                # Docker consulta /health dentro del contenedor
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # ---------------- Frontend (Nginx) ----------------
+  frontend:
+    build:
+      context: ./frontend       # carpeta con el Dockerfile del frontend
+    image: catalogo-frontend:1.0
+    container_name: catalogo-frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"   # único puerto publicado: http://localhost:8080
+    volumes:
+      # Configuración de Nginx (solo lectura): proxy hacia el servicio "api"
+      - ./config/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # Volumen con nombre: conserva los logs de Nginx entre reinicios
+      - nginx-logs:/var/log/nginx
+    depends_on:
+      api:
+        condition: service_healthy    # el frontend espera a que la API esté sana
+    networks:
+      - app-net
+    restart: unless-stopped
+    healthcheck:
+      # Comprueba Nginx y, a través de él, la comunicación con la API
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+# ---------------- Red propia ----------------
+networks:
+  app-net:
+    driver: bridge
+
+# ---------------- Volúmenes con nombre ----------------
+volumes:
+  nginx-logs:
